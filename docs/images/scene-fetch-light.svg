@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 264" role="img" aria-labelledby="t">
+<title id="t">Three steps. A student is on page 1, and a script asks Moodle for the pages 2, 3 and 4 in the background. Moodle sees that a script asks, not a person. It answers with the check page, which holds no question.</title>
+<g font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'DejaVu Sans Mono',monospace">
+<rect x="2" y="16" width="284" height="242" fill="none" stroke="#8c959f" stroke-width="1.6"/>
+<rect x="16" y="4" width="181" height="24" fill="#ffffff"/>
+<text x="24" y="22" font-size="17" font-weight="700" fill="#1f2328" text-anchor="start" xml:space="preserve">1 page 1 is open</text>
+<rect x="22" y="72" width="104" height="92" rx="5" fill="none" stroke="#8c959f" stroke-width="2.4"/>
+<path d="M34 88h80" fill="none" stroke="#1f2328" stroke-width="3"/>
+<circle cx="40" cy="108" r="5.5" fill="none" stroke="#8c959f" stroke-width="2"/>
+<path d="M54 108h52" fill="none" stroke="#59636e" stroke-width="2.4"/>
+<circle cx="40" cy="128" r="5.5" fill="none" stroke="#8c959f" stroke-width="2"/>
+<path d="M54 128h44" fill="none" stroke="#59636e" stroke-width="2.4"/>
+<circle cx="40" cy="148" r="5.5" fill="none" stroke="#8c959f" stroke-width="2"/>
+<path d="M54 148h36" fill="none" stroke="#59636e" stroke-width="2.4"/>
+<text x="208" y="92" font-size="14" font-weight="400" fill="#59636e" text-anchor="middle" xml:space="preserve">page 2, 3, 4</text>
+<path d="M134 118H152" fill="none" stroke="#0f766e" stroke-width="3"/>
+<path d="M162 118l-13-8v16z" fill="#0f766e"/>
+<rect x="166" y="100" width="84" height="34" rx="4" fill="none" stroke="#b42318" stroke-width="2.4"/>
+<text x="208" y="122" font-size="15" font-weight="700" fill="#b42318" text-anchor="middle" xml:space="preserve">Crowdly</text>
+<text x="20" y="208" font-size="16" font-weight="400" fill="#1f2328" text-anchor="start" xml:space="preserve">A script asks for all</text>
+<text x="20" y="231" font-size="16" font-weight="400" fill="#1f2328" text-anchor="start" xml:space="preserve">other pages.</text>
+<path d="M303 147l-12-9v18z" fill="#59636e"/>
+<rect x="308" y="16" width="284" height="242" fill="none" stroke="#8c959f" stroke-width="1.6"/>
+<rect x="322" y="4" width="160" height="24" fill="#ffffff"/>
+<text x="330" y="22" font-size="17" font-weight="700" fill="#1f2328" text-anchor="start" xml:space="preserve">2 Moodle looks</text>
+<rect x="348" y="72" width="60" height="21" rx="3" fill="none" stroke="#8c959f" stroke-width="2.4"/><circle cx="360" cy="82.5" r="3" fill="#8c959f"/>
+<rect x="348" y="97" width="60" height="21" rx="3" fill="none" stroke="#8c959f" stroke-width="2.4"/><circle cx="360" cy="107.5" r="3" fill="#8c959f"/>
+<rect x="348" y="122" width="60" height="21" rx="3" fill="none" stroke="#8c959f" stroke-width="2.4"/><circle cx="360" cy="132.5" r="3" fill="#8c959f"/>
+<text x="378" y="167" font-size="14" font-weight="400" fill="#59636e" text-anchor="middle" xml:space="preserve">Moodle</text>
+<text x="496" y="104" font-size="15" font-weight="400" fill="#59636e" text-anchor="middle" xml:space="preserve">a person?</text>
+<text x="496" y="130" font-size="15" font-weight="700" fill="#b42318" text-anchor="middle" xml:space="preserve">a script</text>
+<text x="326" y="208" font-size="16" font-weight="400" fill="#1f2328" text-anchor="start" xml:space="preserve">The browser says who</text>
+<text x="326" y="231" font-size="16" font-weight="400" fill="#1f2328" text-anchor="start" xml:space="preserve">is asking.</text>
+<path d="M609 147l-12-9v18z" fill="#59636e"/>
+<rect x="614" y="16" width="284" height="242" fill="none" stroke="#8c959f" stroke-width="1.6"/>
+<rect x="628" y="4" width="98" height="24" fill="#ffffff"/>
+<text x="636" y="22" font-size="17" font-weight="700" fill="#1f2328" text-anchor="start" xml:space="preserve">3 answer</text>
+<rect x="634" y="72" width="112" height="92" rx="5" fill="none" stroke="#0f766e" stroke-width="2.4" stroke-dasharray="6 5"/>
+<text x="690.0" y="114" font-size="15" font-weight="700" fill="#1f2328" text-anchor="middle" xml:space="preserve">no</text>
+<text x="690.0" y="134" font-size="15" font-weight="700" fill="#1f2328" text-anchor="middle" xml:space="preserve">questions</text>
+<rect x="778" y="100" width="84" height="34" rx="4" fill="none" stroke="#b42318" stroke-width="2.4"/>
+<text x="820" y="122" font-size="15" font-weight="700" fill="#b42318" text-anchor="middle" xml:space="preserve">Crowdly</text>
+<text x="632" y="208" font-size="16" font-weight="400" fill="#1f2328" text-anchor="start" xml:space="preserve">The script gets a page</text>
+<text x="632" y="231" font-size="16" font-weight="400" fill="#1f2328" text-anchor="start" xml:space="preserve">without questions.</text>
+</g>
+</svg>

@@ -1,0 +1,235 @@
+<!--
+Crowdly block, script version, for "Additional HTML" of Moodle. Guide: docs/standalone.md
+Do not use it together with the plugin quizaccess_antiai.
+-->
+<script>
+/**
+ * Crowdly block for Moodle quizzes, script version.
+ *
+ * @copyright 2027 Nexterday {@link https://github.com/Nexterday}
+ * @author    Nexterday
+ * @license   http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ */
+(function() {
+    'use strict';
+
+    // Settings. How to find the ID of an extension: docs/admin-guide.md
+    var EXTENSIONS = ['idipjdgkafkkbklacjonnhkammdpigol', 'pninphncmkphpjgfffammoenglghcjii',
+        'mhnlakgilnojmhinhkckjpncpbhabphi', 'eanggfilgoajaocelnaflolkadkeghjp', 'ddlbpiadoechcolndfeaonajmngmhblj'];
+    var ELEMENTS = ['[id^="crowdly"]', '[id^="crowdvns"]', '[class^="crowdly"]', '[class*=" crowdly"]',
+        'iframe[src*="crowdly.sh"]', 'script[src*="crowdly.sh"]', 'img[src*="crowdly.sh"]'];
+    var STORAGE = ['crowdly', 'crowdvns'];
+    // Files that known AI writing and answer assistants make public. Remove a line to allow that tool.
+    var PROBES = [
+        'difoiogjjojoaoomphldepapgpbgkhkb/assets/icon.png',
+        'ofpnmcalabcbjgholdjcjblkibolbppb/assets/icon.png',
+        'camppjleccjaphfdbohjdohecfnoikec/assets/icon.png',
+        'iidnbdjijdkbmajdffnidomddglmieko/assets/icon.png',
+        'kbfnbcaeplbcioakkpcpgfkobkghlhen/src/js/bundle.js'];
+    var CHECK_SECONDS = 3;
+    var TEXT_CHECK = 'Your browser is being checked. The questions will appear in a few seconds.';
+    var TEXT_FOUND = 'An extension that answers quiz questions was found. Switch off Crowdly and every other extension that ' +
+        'answers questions, then load this page again. Answers given so far are saved if there is a connection.';
+    var TEXT_AGAIN = 'Load the page again';
+
+    if (!/\/mod\/quiz\/(attempt|review|reviewquestion)\.php$/.test(window.location.pathname)) {
+        return;
+    }
+
+    var FIELDS = 'input[type="radio"], input[type="checkbox"], select, input[type="text"], input[type="number"], ' +
+        'textarea.qtype_essay_response';
+    var hands = new WeakMap();
+    var answers = new Map();
+    var scripted = new Set();
+    var found = false;
+    var note = null;
+
+    // Questions stay out of sight until the check is over. They are in the page already: only the plugin can hold them back.
+    var style = document.createElement('style');
+    style.textContent = '.que { display: none !important; }';
+    document.head.appendChild(style);
+
+    function show(text, button) {
+        if (!note) {
+            note = document.createElement('div');
+            note.setAttribute('role', 'alert');
+            (document.querySelector('[role="main"]') || document.body).prepend(note);
+        }
+        note.className = 'alert ' + (button ? 'alert-danger' : 'alert-info');
+        note.textContent = text;
+        if (button) {
+            var again = document.createElement('button');
+            again.type = 'button';
+            again.className = 'btn btn-secondary d-block mt-3';
+            again.textContent = TEXT_AGAIN;
+            again.addEventListener('click', function() {
+                window.location.reload();
+            });
+            note.appendChild(again);
+        }
+    }
+
+    // Uses the automatic saving of Moodle, so that hiding the questions loses nothing.
+    function save() {
+        var form = document.getElementById('responseform');
+        if (!form || !window.M || !window.M.cfg) {
+            return;
+        }
+        if (window.tinyMCE) {
+            window.tinyMCE.triggerSave();
+        }
+        fetch(window.M.cfg.wwwroot + '/mod/quiz/autosave.ajax.php', {method: 'POST', body: new FormData(form)})
+            .catch(function() {
+                return null;
+            });
+    }
+
+    function block() {
+        if (found) {
+            return;
+        }
+        found = true;
+        document.head.appendChild(style);
+        if (document.body) {
+            show(TEXT_FOUND, true);
+            save();
+        }
+    }
+
+    function scan() {
+        ELEMENTS.forEach(function(selector) {
+            document.querySelectorAll(selector).forEach(function(element) {
+                if (element !== document.documentElement && element !== document.body) {
+                    element.remove();
+                }
+                block();
+            });
+        });
+    }
+
+    // Files that the page loads from one of the listed extensions.
+    function scanFiles() {
+        document.querySelectorAll('iframe[src], script[src], img[src]').forEach(function(element) {
+            var parts = (element.getAttribute('src') || '').split('/');
+            if (/-extension:$/.test(parts[0]) && EXTENSIONS.indexOf(parts[2]) !== -1) {
+                block();
+            }
+        });
+    }
+
+    // Two questions whose answer changed without a click or key press in them: a script has answered.
+    function readQuestion(question) {
+        return Array.from(question.querySelectorAll(FIELDS)).map(function(field) {
+            if (field.closest('.questionflag, .comment')) {
+                return '';
+            }
+            if (field.type === 'radio' || field.type === 'checkbox') {
+                return field.checked;
+            }
+            return field.value;
+        }).join('\n');
+    }
+
+    function readAnswers(report) {
+        document.querySelectorAll('.que').forEach(function(question) {
+            var chosen = readQuestion(question);
+            var before = answers.get(question);
+            answers.set(question, chosen);
+            if (report && before !== undefined && before !== chosen &&
+                    performance.now() - (hands.has(question) ? hands.get(question) : -2000) >= 2000) {
+                scripted.add(question);
+            }
+        });
+        if (scripted.size >= 2) {
+            block();
+        }
+    }
+
+    // Reaches only what was stored under the address of this site, never the storage of the extension itself.
+    function cleanStorage() {
+        function matches(name) {
+            return STORAGE.some(function(start) {
+                return name.toLowerCase().indexOf(start) === 0;
+            });
+        }
+        try {
+            [window.localStorage, window.sessionStorage].forEach(function(storage) {
+                Object.keys(storage).filter(matches).forEach(function(name) {
+                    storage.removeItem(name);
+                });
+            });
+            if (window.indexedDB && window.indexedDB.databases) {
+                window.indexedDB.databases().then(function(databases) {
+                    databases.forEach(function(database) {
+                        if (matches(database.name || '')) {
+                            window.indexedDB.deleteDatabase(database.name);
+                        }
+                    });
+                    return null;
+                }).catch(function() {
+                    return null;
+                });
+            }
+        } catch (e) {
+            // Storage is switched off in this browser.
+        }
+    }
+
+    function start() {
+        ['pointerdown', 'click', 'keydown', 'input', 'change'].forEach(function(type) {
+            document.addEventListener(type, function(e) {
+                var question = e.isTrusted && e.target.closest ? e.target.closest('.que') : null;
+                if (question) {
+                    hands.set(question, performance.now());
+                    if (type === 'input' || type === 'change') {
+                        answers.set(question, readQuestion(question));
+                    }
+                }
+            }, true);
+        });
+        document.addEventListener('visibilitychange', function() {
+            readAnswers(true);
+        });
+        new MutationObserver(function() {
+            scan();
+            scanFiles();
+        }).observe(document.documentElement, {
+            childList: true, subtree: true, attributes: true, attributeFilter: ['id', 'class', 'src']
+        });
+        if (!found) {
+            show(TEXT_CHECK, false);
+        } else {
+            show(TEXT_FOUND, true);
+        }
+        scan();
+        scanFiles();
+        PROBES.forEach(function(file) {
+            fetch('chrome-extension://' + file).then(function(response) {
+                if (response.ok) {
+                    block();
+                }
+            }).catch(function() {});
+        });
+        cleanStorage();
+        readAnswers(false);
+        setInterval(function() {
+            scan();
+            readAnswers(true);
+        }, 1000);
+        setInterval(cleanStorage, 10000);
+        setTimeout(function() {
+            if (!found) {
+                style.remove();
+                note.remove();
+                note = null;
+            }
+        }, CHECK_SECONDS * 1000);
+    }
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', start);
+    } else {
+        start();
+    }
+})();
+</script>

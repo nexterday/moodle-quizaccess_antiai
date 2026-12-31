@@ -1,0 +1,20 @@
+/**
+ * Styles of the check in front of a quiz page.
+ *
+ * @package   quizaccess_antiai
+ * @copyright 2027 Nexterday {@link https://github.com/Nexterday}
+ * @author    Nexterday
+ * @license   http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ */
+
+.qac-gate {
+    max-width: 45rem;
+}
+
+/* Out of sight, but laid out like a real question: extensions skip elements without a size. */
+.qac-bait {
+    position: fixed;
+    top: 0;
+    left: -200vw;
+    width: 40rem;
+}

@@ -1,0 +1,75 @@
+{{!
+    This file is part of Moodle - http://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+}}
+{{!
+    @template quizaccess_antiai/gate
+
+    The check in front of a page with questions. The hidden question is a bait: nobody can reach it, so an answer in it
+    comes from a script.
+
+    @copyright 2027 Nexterday
+    @license   http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+
+    Context variables required for this template:
+    * summaryurl - Address of the summary of the attempt
+
+    Example context (json):
+    {
+        "summaryurl": "https://example.com/mod/quiz/summary.php?attempt=7"
+    }
+}}
+<div class="qac-gate" data-region="qac-gate">
+    <noscript>
+        <div class="alert alert-danger">{{#str}} checknojs, quizaccess_antiai {{/str}}</div>
+    </noscript>
+    <div data-region="qac-running" role="status">
+        <h2 class="h4">{{#str}} checktitle, quizaccess_antiai {{/str}}</h2>
+        <p>{{#str}} checkrunning, quizaccess_antiai {{/str}}</p>
+    </div>
+    <div data-region="qac-blocked" class="alert alert-danger" role="alert" tabindex="-1" hidden>
+        <h2 class="h4">{{#str}} checkblocked, quizaccess_antiai {{/str}}</h2>
+        <p>{{#str}} checkblockedhelp, quizaccess_antiai {{/str}}</p>
+        <ol>
+            <li>{{#str}} checkstep1, quizaccess_antiai {{/str}}</li>
+            <li>{{#str}} checkstep2, quizaccess_antiai {{/str}}</li>
+            <li>{{#str}} checkstep3, quizaccess_antiai {{/str}}</li>
+        </ol>
+    </div>
+    <div data-region="qac-failed" class="alert alert-warning" role="alert" tabindex="-1" hidden>
+        <p class="mb-0">{{#str}} checkfailed, quizaccess_antiai {{/str}}</p>
+    </div>
+    <div data-region="qac-actions" hidden>
+        <button type="button" class="btn btn-primary" data-action="qac-again">
+            {{#str}} checkagain, quizaccess_antiai {{/str}}
+        </button>
+        <a class="btn btn-secondary" href="{{summaryurl}}">{{#str}} checksummary, quizaccess_antiai {{/str}}</a>
+    </div>
+    <div class="qac-bait" aria-hidden="true" data-region="qac-bait">
+        <div class="que multichoice deferredfeedback notyetanswered">
+            <div class="content">
+                <div class="formulation clearfix">
+                    <div class="qtext">{{#str}} checkbait, quizaccess_antiai {{/str}}</div>
+                    <div class="answer">
+                        <label><input type="radio" name="qac-bait" value="0" tabindex="-1">
+                            {{#str}} checkbaityes, quizaccess_antiai {{/str}}</label>
+                        <label><input type="radio" name="qac-bait" value="1" tabindex="-1">
+                            {{#str}} checkbaitno, quizaccess_antiai {{/str}}</label>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
