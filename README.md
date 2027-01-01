@@ -120,6 +120,6 @@ and no answer texts. Findings are deleted after 180 days. No other server receiv
 
 | Checks on `main` | Current release | Moodle | Licence |
 |:--|:--|:--|:--|
-| [![Result of the latest checks](https://img.shields.io/github/actions/workflow/status/nexterday/moodle-quizaccess_antiai/ci.yml?branch=main&style=flat-square&label=&color=57534c)](https://github.com/nexterday/moodle-quizaccess_antiai/actions/workflows/ci.yml) | [![Latest release](https://img.shields.io/github/v/release/nexterday/moodle-quizaccess_antiai?include_prereleases&style=flat-square&label=&color=57534c)](https://github.com/nexterday/moodle-quizaccess_antiai/releases) | 4.5 to 5.3 | [GNU GPL v3 or later](LICENSE) |
+| [Results](https://github.com/nexterday/moodle-quizaccess_antiai/actions/workflows/ci.yml) | [0.1.0 (alpha)](https://github.com/nexterday/moodle-quizaccess_antiai/releases) | 4.5 to 5.3 | [GNU GPL v3 or later](LICENSE) |
 
 Copyright 2027 [Nexterday](https://github.com/nexterday). Provided without warranty. Use at your own risk.
