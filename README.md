@@ -102,12 +102,12 @@ another extension. A [script version](docs/standalone.md) is available for sites
 
 ## Quality
 
-Version 0.1.0 was tested on Moodle 4.5 and 5.3. The numbers are from a real, green run of that version.
+Version 0.1.0 was tested on Moodle 4.5 to 5.3. The numbers are from a real, green run of that version.
 
 | What | How much |
 |:--|:--|
-| Unit tests | 21 tests, 85 checks, on Moodle 4.5 (PostgreSQL) and 5.3 (PostgreSQL) |
-| Browser tests | 4 scenarios in Chrome on Moodle 5.3, with an imitation extension |
+| Unit tests | 21 tests, 85 checks, on Moodle 4.5, 5.0, 5.1, 5.2 and 5.3, with PostgreSQL or MariaDB |
+| Browser tests | 4 scenarios in Chrome on the same versions, with an imitation extension |
 
 Not yet tested: the real Crowdly extension, Firefox and Safari with real extensions, phones, tablets and screen readers. The numbers do not
 replace a trial on your own site. The [test plan](docs/TEST_PLAN.md) describes how to repeat these tests and how to run a real exam trial.
@@ -121,6 +121,6 @@ and no answer texts. Findings are deleted after 180 days. No other server receiv
 
 | Checks on `main` | Current release | Moodle | Licence |
 |:--|:--|:--|:--|
-| [Results](https://github.com/nexterday/moodle-quizaccess_antiai/actions/workflows/ci.yml) | [0.1.0 (alpha)](https://github.com/nexterday/moodle-quizaccess_antiai/releases) | 4.5 to 5.3 | [GNU GPL v3 or later](LICENSE) |
+| [![Result of the latest checks](https://img.shields.io/github/actions/workflow/status/nexterday/moodle-quizaccess_antiai/ci.yml?branch=main&style=flat-square&label=&color=57534c)](https://github.com/nexterday/moodle-quizaccess_antiai/actions/workflows/ci.yml) | [![Latest release](https://img.shields.io/github/v/release/nexterday/moodle-quizaccess_antiai?include_prereleases&style=flat-square&label=&color=57534c)](https://github.com/nexterday/moodle-quizaccess_antiai/releases) | 4.5 to 5.3 | [GNU GPL v3 or later](LICENSE) |
 
 Copyright 2027 [Nexterday](https://github.com/nexterday). Provided without warranty. Use at your own risk.
