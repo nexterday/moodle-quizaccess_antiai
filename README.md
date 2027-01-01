@@ -102,7 +102,7 @@ another extension. A [script version](docs/standalone.md) is available for sites
 
 ## Quality
 
-Version 0.1.0 was tested on Moodle 4.5 to 5.3. The numbers are from a real, green run of that version.
+Version 0.1.1 was tested on Moodle 4.5 to 5.3. The numbers are from a real, green run of that version.
 
 | What | How much |
 |:--|:--|

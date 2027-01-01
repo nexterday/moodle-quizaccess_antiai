@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.1.1
+2027-01-01
+
+Fixed
+
+- An extension that puts its element back again and again no longer freezes the tab of the student.
+- Essay answers typed by hand are no longer recorded as written by a script.
+- Drawing, drag and drop, H5P and external tool questions are no longer recorded as changed by an extension.
+- A change up to five seconds after a click or key press in a question counts as made by hand. It was two seconds.
+
+Changed
+
+- The documentation says that the review of a finished attempt can be opened in the Moodle App, where no check runs.
+
 ## 0.1.0
 2027-01-01
 
