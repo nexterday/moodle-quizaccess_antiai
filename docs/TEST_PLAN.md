@@ -57,6 +57,7 @@ On a running site with realistic data, before an exam:
    - an extension that puts its element back the instant it is removed does not slow or freeze the page: the tab stays responsive and the student is still held at the check (the watcher removes at most once per frame and stops once the block is decided);
    - an extension that appears only after the questions have loaded is caught by the page watcher, which hides the questions and sends the student back to the check;
    - a background request for a quiz page is answered with the check page, not the questions.
+6. No false blocks on ordinary questions (0.1.0, headless Chromium, Moodle 5.3, record mode so the watcher runs on the questions): a quiz of multiple choice, true/false, matching, short answer, numerical, essay and drag into text, answered the real way (clicks, typing, the rich text editor, a drag), produces no finding at all. A question that builds a shadow DOM inside itself (a drawing, drag and drop, LTI or H5P widget, here stood in for by injected web components that keep re-rendering) produces none either. The same attempt still logs a planted Crowdly element and an answer filled with no click or key press, so the checks that matter are untouched. Only the four certain signs (a known element, a known extension, the bait, a known file) ever hold a student back; everything else is written to the log for a person to read, never an automatic block.
 
 ## Figures
 
