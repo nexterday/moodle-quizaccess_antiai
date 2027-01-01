@@ -54,6 +54,8 @@ On a running site with realistic data, before an exam:
    - a clean student opens the attempt and the question appears after the three-second check;
    - an extension that drops an element on the page is dismantled at once, the finding is logged, and in block mode the student is sent to the check and sees the "an extension was found, switch it off" screen with no question in the page;
    - an extension that injects itself on every page load keeps the student on that screen until it is switched off;
+   - an extension that puts its element back the instant it is removed does not slow or freeze the page: the tab stays responsive and the student is still held at the check (the watcher removes at most once per frame and stops once the block is decided);
+   - an extension that appears only after the questions have loaded is caught by the page watcher, which hides the questions and sends the student back to the check;
    - a background request for a quiz page is answered with the check page, not the questions.
 
 ## Figures
