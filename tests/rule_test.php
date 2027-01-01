@@ -192,7 +192,15 @@ final class rule_test extends \advanced_testcase {
         set_config('storage', "cr\n\ncrowdly\r\ncrowdly", 'quizaccess_antiai');
         $this->assertSame(['crowdly'], signatures::get('storage'));
         $id = str_repeat('a', 32);
-        $this->assertSame(['idipjdgkafkkbklacjonnhkammdpigol'], signatures::get('extensions'));
+        // With no override the current defaults are returned: Crowdly and the AI assistants.
+        unset_config('extensions', 'quizaccess_antiai');
+        $this->assertSame([
+            'idipjdgkafkkbklacjonnhkammdpigol',
+            'pninphncmkphpjgfffammoenglghcjii',
+            'mhnlakgilnojmhinhkckjpncpbhabphi',
+            'eanggfilgoajaocelnaflolkadkeghjp',
+            'ddlbpiadoechcolndfeaonajmngmhblj',
+        ], signatures::get('extensions'));
         set_config('extensions', "$id\n{71a7747e-7733-4548-8096-dc512a2337c7}\n$id", 'quizaccess_antiai');
         $this->assertSame([$id], signatures::get('extensions'));
         set_config('probes', "$id/icon.png\nhttps://example.com/x\n$id\n", 'quizaccess_antiai');

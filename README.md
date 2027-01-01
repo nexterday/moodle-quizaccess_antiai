@@ -1,8 +1,17 @@
 # Block Crowdly and other answer extensions in Moodle quizzes
 
-A Moodle quiz access rule that keeps browser extensions like Crowdly from reading your quiz questions and filling in the answers.
+> **What AI scrapers it blocks**
+>
+> - **Crowdly**, the question scraper it was built against: its page elements are removed and the questions are held back, so it has nothing to copy or auto-answer.
+> - **Known AI answer and writing assistants, blocked by default:** Grammarly, QuillBot, Monica, Sider, Merlin, Perplexity, MaxAI, HARPA and Compose AI. Each is a single line an administrator can remove if a course allows it.
+> - **Any extension caught in the act:** a panel offering to answer, an answer filled in without a click, a hidden decoy question a script touches, a page fetched in the background, or data an extension leaves under your site's address (which is deleted).
+>
+> It works in Chrome, Edge, Brave, Opera, Vivaldi, Firefox and Safari. It cannot reach an extension's own files or storage, only what it places on the quiz page and under your site's address.
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/overview-dark.svg"><img src="docs/images/overview-light.svg" width="100%" alt="Without the plugin, the Crowdly extension reads the question on the quiz page and fills in an answer. With the plugin, Moodle sends no questions to a browser where the extension is found, so there is nothing for it to read or answer."></picture>
+
+A Moodle quiz access rule that keeps browser extensions like Crowdly, Grammarly, QuillBot, Monica, Sider, Merlin, Perplexity, MaxAI, HARPA and Compose AI from reading your quiz questions and filling in the answers.
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/overview-dark.svg"><img src="docs/images/overview-light.svg" width="100%" alt="Without the plugin, answer extensions such as Crowdly, Grammarly and an AI solver read the question on the quiz page and fill in an answer. With the plugin, Moodle sends no questions to a browser where any of them is found, so there is nothing to read or answer."></picture>
 
 Crowdly and similar extensions (sometimes called a Moodle quiz solver, an AI answer bot, or a question scraper) run inside a student's
 browser. They copy the questions of a quiz to a shared database and fill in answers on the student's behalf. This plugin is for teachers
@@ -11,14 +20,6 @@ and administrators who want those extensions to stop working during a quiz. You 
 > **It cannot guarantee a clean browser, and it is not a lockdown browser.** It runs inside a normal web page, so it can raise the cost and
 > report, but a determined student can get around it. For exams that really count, use it together with Safe Exam Browser. Experimental.
 > Use at your own risk.
-
-> **What it takes apart in the browser**
->
-> - **Crowdly**, the question scraper it was built against: its page elements are removed and the questions are held back, so it has nothing to copy or auto-answer.
-> - **Known AI answer and writing assistants, blocked by default:** Grammarly, QuillBot, Monica, Sider, Merlin, Perplexity, MaxAI, HARPA and Compose AI. Each is a single line an administrator can remove if a course allows it.
-> - **Any extension caught in the act:** a panel offering to answer, an answer filled in without a click, a hidden decoy question a script touches, a page fetched in the background, or data an extension leaves under your site's address (which is deleted).
->
-> It works in Chrome, Edge, Brave, Opera, Vivaldi, Firefox and Safari. It cannot reach an extension's own files or storage, only what it places on the quiz page and under your site's address.
 
 ## What happens when ...
 
@@ -74,6 +75,10 @@ administrator:
 In Chrome, Edge, Brave, Opera and Vivaldi an extension can be matched by its ID. Firefox and Safari give each installation a random ID, so
 there the plugin relies on what the extension does to the page. A silent extension that only reads and never writes leaves no trace for any
 web page to find; that is a limit of the browser, not of the plugin.
+
+![The plugin settings in Moodle, under Site administration, Plugins, Activity modules, Quiz, Crowdly block. The "IDs of extensions" box lists Crowdly and the AI assistants Perplexity, MaxAI, HARPA and Compose AI, each on its own line and removable, with a plain-English explanation and the default values below it.](docs/images/settings.png)
+
+Everything on this page is editable, and nothing here is required reading: the defaults block Crowdly and the listed assistants out of the box.
 
 ## Set it up
 
