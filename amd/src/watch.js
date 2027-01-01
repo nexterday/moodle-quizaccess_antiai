@@ -26,11 +26,10 @@
 const FOREIGN = /^(chrome|moz|safari-web|ms-browser)-extension:/i;
 
 /** How long after a key press or click in a question a changed answer counts as given by hand, in milliseconds. */
-const HAND = 2000;
+const HAND = 5000;
 
 /** Fields that hold an answer. Hidden fields and those behind an editor are left out: Moodle fills them by script. */
-const FIELDS = 'input[type="radio"], input[type="checkbox"], select, input[type="text"], input[type="number"], ' +
-    'textarea.qtype_essay_response';
+const FIELDS = 'input[type="radio"], input[type="checkbox"], select, input[type="text"], input[type="number"]';
 
 /** Words of buttons and panels that offer answers, whatever the element is called. */
 const OFFER = /\bcrowdly|\b(solve|answer)\s+(this\s+)?(with|by|using)\s+(ai|gpt|chatgpt)\b|\bai\s+(answers?|solver?)\b/i;
@@ -164,8 +163,6 @@ export class Watch {
             (node.textContent || '').slice(0, 300), (node.shadowRoot?.textContent || '').slice(0, 300)].join(' ');
         if (OFFER.test(words)) {
             this.found('offer', node.tagName.toLowerCase());
-        } else if (node.closest('.que') && node.shadowRoot) {
-            this.found('injected', node.tagName.toLowerCase());
         }
     }
 
