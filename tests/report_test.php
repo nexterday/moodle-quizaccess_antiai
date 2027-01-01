@@ -21,6 +21,8 @@ use quizaccess_antiai\external\report;
 use quizaccess_antiai\local\guard;
 use quizaccess_antiai\local\token;
 
+#[\PHPUnit\Framework\Attributes\CoversClass(\quizaccess_antiai\external\report::class)]
+#[\PHPUnit\Framework\Attributes\CoversClass(\quizaccess_antiai\local\token::class)]
 /**
  * Tests of the web service.
  *
@@ -28,9 +30,9 @@ use quizaccess_antiai\local\token;
  * @copyright 2027 Nexterday {@link https://github.com/Nexterday}
  * @author    Nexterday
  * @license   http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ * @covers    \quizaccess_antiai\external\report
+ * @covers    \quizaccess_antiai\local\token
  */
-#[\PHPUnit\Framework\Attributes\CoversClass(\quizaccess_antiai\external\report::class)]
-#[\PHPUnit\Framework\Attributes\CoversClass(\quizaccess_antiai\local\token::class)]
 final class report_test extends \advanced_testcase {
     /** @var \stdClass The quiz. */
     private \stdClass $quiz;

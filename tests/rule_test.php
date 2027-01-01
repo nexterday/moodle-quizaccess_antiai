@@ -27,6 +27,11 @@ use quizaccess_antiai\local\signatures;
 use quizaccess_antiai\local\token;
 use quizaccess_antiai\privacy\provider;
 
+#[\PHPUnit\Framework\Attributes\CoversClass(\quizaccess_antiai::class)]
+#[\PHPUnit\Framework\Attributes\CoversClass(\quizaccess_antiai\local\page::class)]
+#[\PHPUnit\Framework\Attributes\CoversClass(\quizaccess_antiai\local\signatures::class)]
+#[\PHPUnit\Framework\Attributes\CoversClass(\quizaccess_antiai\task\cleanup::class)]
+#[\PHPUnit\Framework\Attributes\CoversClass(\quizaccess_antiai\privacy\provider::class)]
 /**
  * Tests of the setting, its copy, the clean-up and the data of learners.
  *
@@ -34,12 +39,12 @@ use quizaccess_antiai\privacy\provider;
  * @copyright 2027 Nexterday {@link https://github.com/Nexterday}
  * @author    Nexterday
  * @license   http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ * @covers    \quizaccess_antiai
+ * @covers    \quizaccess_antiai\local\page
+ * @covers    \quizaccess_antiai\local\signatures
+ * @covers    \quizaccess_antiai\task\cleanup
+ * @covers    \quizaccess_antiai\privacy\provider
  */
-#[\PHPUnit\Framework\Attributes\CoversClass(\quizaccess_antiai::class)]
-#[\PHPUnit\Framework\Attributes\CoversClass(\quizaccess_antiai\local\page::class)]
-#[\PHPUnit\Framework\Attributes\CoversClass(\quizaccess_antiai\local\signatures::class)]
-#[\PHPUnit\Framework\Attributes\CoversClass(\quizaccess_antiai\task\cleanup::class)]
-#[\PHPUnit\Framework\Attributes\CoversClass(\quizaccess_antiai\privacy\provider::class)]
 final class rule_test extends \advanced_testcase {
     /** @var \stdClass The quiz. */
     private \stdClass $quiz;

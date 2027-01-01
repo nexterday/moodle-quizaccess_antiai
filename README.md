@@ -106,7 +106,7 @@ Version 0.1.0 was tested on Moodle 4.5 and 5.3. The numbers are from a real, gre
 
 | What | How much |
 |:--|:--|
-| Unit tests | 21 tests, 84 checks, on Moodle 4.5 (PostgreSQL) and 5.3 (PostgreSQL) |
+| Unit tests | 21 tests, 85 checks, on Moodle 4.5 (PostgreSQL) and 5.3 (PostgreSQL) |
 | Browser tests | 4 scenarios in Chrome on Moodle 5.3, with an imitation extension |
 
 Not yet tested: the real Crowdly extension, Firefox and Safari with real extensions, phones, tablets and screen readers. The numbers do not

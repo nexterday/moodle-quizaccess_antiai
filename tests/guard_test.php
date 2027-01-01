@@ -21,6 +21,8 @@ use quizaccess_antiai\event\extension_detected;
 use quizaccess_antiai\local\guard;
 use quizaccess_antiai\local\token;
 
+#[\PHPUnit\Framework\Attributes\CoversClass(\quizaccess_antiai\local\guard::class)]
+#[\PHPUnit\Framework\Attributes\CoversClass(\quizaccess_antiai\event\extension_detected::class)]
 /**
  * Tests of the decision whether questions may be shown.
  *
@@ -28,9 +30,9 @@ use quizaccess_antiai\local\token;
  * @copyright 2027 Nexterday {@link https://github.com/Nexterday}
  * @author    Nexterday
  * @license   http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ * @covers    \quizaccess_antiai\local\guard
+ * @covers    \quizaccess_antiai\event\extension_detected
  */
-#[\PHPUnit\Framework\Attributes\CoversClass(\quizaccess_antiai\local\guard::class)]
-#[\PHPUnit\Framework\Attributes\CoversClass(\quizaccess_antiai\event\extension_detected::class)]
 final class guard_test extends \advanced_testcase {
     /** @var \stdClass The quiz. */
     private \stdClass $quiz;
