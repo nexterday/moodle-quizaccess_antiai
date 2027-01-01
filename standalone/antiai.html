@@ -36,6 +36,13 @@ Do not use it together with the plugin quizaccess_antiai.
         return;
     }
 
+    // Run once. This is the only name the script puts on the page, so it never clashes with the site's own scripts,
+    // and pasting it into both the header and the footer does not start it twice.
+    if (window.nexterdayCrowdlyBlock) {
+        return;
+    }
+    window.nexterdayCrowdlyBlock = true;
+
     var FIELDS = 'input[type="radio"], input[type="checkbox"], select, input[type="text"], input[type="number"], ' +
         'textarea.qtype_essay_response';
     var hands = new WeakMap();

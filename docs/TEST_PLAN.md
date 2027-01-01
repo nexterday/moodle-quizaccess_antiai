@@ -50,6 +50,11 @@ On a running site with realistic data, before an exam:
 2. One student runs the real Crowdly extension (or a close stand-in). Confirm the questions never reach it and the attempt still works for the others.
 3. One student has Grammarly: confirm the block, then remove the Grammarly line and confirm the quiz opens.
 4. Watch the server log and the browser console for errors. Nobody loses more than a minute to a false block.
+5. Driven in a real browser (0.1.0, headless Chromium, Moodle 5.3), all green:
+   - a clean student opens the attempt and the question appears after the three-second check;
+   - an extension that drops an element on the page is dismantled at once, the finding is logged, and in block mode the student is sent to the check and sees the "an extension was found, switch it off" screen with no question in the page;
+   - an extension that injects itself on every page load keeps the student on that screen until it is switched off;
+   - a background request for a quiz page is answered with the check page, not the questions.
 
 ## Figures
 
