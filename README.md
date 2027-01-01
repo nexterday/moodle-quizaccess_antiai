@@ -12,6 +12,14 @@ and administrators who want those extensions to stop working during a quiz. You 
 > report, but a determined student can get around it. For exams that really count, use it together with Safe Exam Browser. Experimental.
 > Use at your own risk.
 
+> **What it takes apart in the browser**
+>
+> - **Crowdly**, the question scraper it was built against: its page elements are removed and the questions are held back, so it has nothing to copy or auto-answer.
+> - **Known AI answer and writing assistants, blocked by default:** Grammarly, QuillBot, Monica, Sider, Merlin, Perplexity, MaxAI, HARPA and Compose AI. Each is a single line an administrator can remove if a course allows it.
+> - **Any extension caught in the act:** a panel offering to answer, an answer filled in without a click, a hidden decoy question a script touches, a page fetched in the background, or data an extension leaves under your site's address (which is deleted).
+>
+> It works in Chrome, Edge, Brave, Opera, Vivaldi, Firefox and Safari. It cannot reach an extension's own files or storage, only what it places on the quiz page and under your site's address.
+
 ## What happens when ...
 
 Four cases from a real attempt. A box with lines is a question on the student's screen; the small box beside it is the extension. The numbers
