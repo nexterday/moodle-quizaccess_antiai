@@ -57,6 +57,7 @@ and names are examples.
 - An extension that reads the page in the very first instant, before the check runs, can still see that one page.
 - It cannot see a second computer, a phone beside the screen, or a person in the room.
 - The quiz cannot be taken in the Moodle App while blocking is on, because the app loads questions in a way no page check can guard.
+- The review of a finished attempt can still be opened in the Moodle App, where no check runs.
 - For strict isolation of the whole computer, use Safe Exam Browser.
 
 ## How it recognises an extension
