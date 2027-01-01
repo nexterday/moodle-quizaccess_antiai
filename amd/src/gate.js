@@ -44,16 +44,20 @@ const show = (name) => {
 export const init = () => {
     const config = window.quizaccessAntiai;
     const findings = [];
-    new Watch(config, (kind, detail) => findings.push({kind, detail}));
+    const watch = new Watch(config, (kind, detail) => findings.push({kind, detail}));
     document.querySelector('[data-action="qac-again"]').addEventListener('click', () => window.location.reload());
     setTimeout(async() => {
         try {
             if (await send(config, findings)) {
                 window.location.reload();
-            } else {
-                show('blocked');
+                return;
             }
+            // The outcome is settled and the page is not reloading, so stop watching: no need to keep
+            // fighting a re-injecting extension behind the message.
+            watch.stop();
+            show('blocked');
         } catch (e) {
+            watch.stop();
             show('failed');
         }
     }, config.checktime);

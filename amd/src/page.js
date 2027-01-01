@@ -115,10 +115,14 @@ export const init = () => {
     config = window.quizaccessAntiai;
     new Watch(config, (kind, detail) => {
         waiting.push({kind, detail});
-        if (config.block && CERTAIN.includes(kind)) {
+        const block = config.block && CERTAIN.includes(kind);
+        if (block) {
             hide(config.strings.pageblocked);
         }
         report();
+        // Returning true stops the watch: the questions are already hidden and the server will withhold
+        // them, so there is no reason to keep removing an element the extension keeps putting back.
+        return block;
     });
     timer = setTimeout(report, config.interval);
 };

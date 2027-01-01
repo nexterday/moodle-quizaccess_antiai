@@ -72,8 +72,9 @@ export class Watch {
         });
         // Timers sleep in a hidden tab. Without this look, a choice made just before would later seem to come from a script.
         document.addEventListener('visibilitychange', () => this.readAnswers(true));
+        this.frame = null;
         this.observer = new MutationObserver((mutations) => {
-            this.scan();
+            this.queueScan();
             mutations.forEach((mutation) => mutation.addedNodes.forEach((node) => this.inspect(node)));
         });
         this.observer.observe(document.documentElement, {
@@ -85,11 +86,11 @@ export class Watch {
         this.scan();
         this.cleanStorage();
         this.probe();
-        setInterval(() => {
+        this.scanTimer = setInterval(() => {
             this.scan();
             this.readAnswers(true);
         }, 1000);
-        setInterval(() => this.cleanStorage(), 10000);
+        this.cleanTimer = setInterval(() => this.cleanStorage(), 10000);
     }
 
     /**
@@ -102,8 +103,37 @@ export class Watch {
         const key = kind + '|' + detail;
         if (!this.known.has(key)) {
             this.known.add(key);
-            this.onFinding(kind, detail);
+            // When the caller says the finding is enough to block, stop watching. The server holds the
+            // questions back from here on, so there is nothing to gain from fighting a re-injecting
+            // extension over the same element, and that fight can otherwise peg a CPU core.
+            if (this.onFinding(kind, detail) === true) {
+                this.stop();
+            }
         }
+    }
+
+    /**
+     * Stops watching: no more element removal, scanning or storage cleaning. Used once a block is decided.
+     */
+    stop() {
+        this.observer.disconnect();
+        cancelAnimationFrame(this.frame);
+        clearInterval(this.scanTimer);
+        clearInterval(this.cleanTimer);
+    }
+
+    /**
+     * Runs a scan at most once per frame. Removing an element that an extension keeps putting back would
+     * otherwise loop tightly against it and freeze the tab; one scan per frame keeps the page responsive.
+     */
+    queueScan() {
+        if (this.frame !== null) {
+            return;
+        }
+        this.frame = requestAnimationFrame(() => {
+            this.frame = null;
+            this.scan();
+        });
     }
 
     /**
